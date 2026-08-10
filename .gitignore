@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Databases (private data, should NEVER be in Git!)
+*.db
+
+# ChromaDB persistent storage
+chroma_data/
+
+# Data folder (your private documents like secret_facts.txt)
+data/
+
+# Conda/Virtual environments
+ml_env/
+env/
+venv/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+

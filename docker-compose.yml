@@ -1,0 +1,19 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # We are defining a service named 'chromadb'
+  chromadb:
+    # YOUR CODE HERE: What official Docker image should we pull for Chroma DB? (Hint: search for the chromadb docker image name)
+    image: chromadb/chroma:latest
+
+    # We need to map the internal server port to our machine's port. 
+    # Chroma runs on port 8000 internally. Let's expose it on port 8000 externally.
+    ports:
+      # YOUR CODE HERE: Map port 8000 to 8000
+      - "8000:8000"
+      
+    # If the server restarts, we don't want to lose our embedded documents!
+    # We map an internal container directory to a local folder.
+    volumes:
+      - ./chroma_data:/chroma/chroma
