@@ -1,33 +1,29 @@
+from pathlib import Path
 from typing import List
-from langchain_core.documents import Document
+
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
+from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
-
 def ingest_and_chunk_documents(directory_path: str) -> List[Document]:
-    """
-    Walks a directory, loads .txt documents, and chunks them.
-    """
-    
-    # 1. Initialize the DirectoryLoader targeting the directory_path 
+    """Walks a directory, loads .txt documents, and splits them into chunks."""
+    target = Path(directory_path)
+    if not target.exists() or not target.is_dir():
+        return []
+
     loader = DirectoryLoader(
-        directory_path,
+        str(target),
         glob="**/*.txt",
         loader_cls=TextLoader,
+        loader_kwargs={"encoding": "utf-8"},
     )
-    
-
-    # 2. Call .load() on your loader to get the raw documents
     raw_docs = loader.load()
-    
-    # 3. Initialize the RecursiveCharacterTextSplitter with the correct size and overlap
+    if not raw_docs:
+        return []
+
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 1000,
-        chunk_overlap = 200,
+        chunk_size=1000,
+        chunk_overlap=200,
     )
-    
-    # 4. Call .split_documents() to chunk the raw documents
-    final_chunks = text_splitter.split_documents(raw_docs)
-    
-    return final_chunks # Make sure this variable name matches what you defined in step 4
+    return text_splitter.split_documents(raw_docs)

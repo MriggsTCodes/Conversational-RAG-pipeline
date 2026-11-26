@@ -1,0 +1,36 @@
+name: ml_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Core dependencies available on conda-forge
+  - langchain
+  - langchain-core
+  - langchain-community
+  - openai
+  - sentence-transformers
+  - chromadb
+  - pymysql
+  - sqlalchemy
+  - fastapi
+  - uvicorn
+  - pydantic
+  - python-dotenv
+  - streamlit
+  
+  # Ensure pip is installed in the conda environment
+  - pip
+  
+  # Dependencies that are either pip-only or better maintained via pip
+  - pip:
+    - langgraph
+    - langchain-openai
+    - langchain-chroma
+    - pinecone-client
+    - qdrant-client
+    - mem0ai
+    - unstructured
+    - pypdf
+    - docx2txt
+    - google-search-results
+    - streamlit-chat

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Conversational RAG</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Agentic RAG</h1>
+            <p class="brand-sub">Multi-Route AI Workspace</p>
+          </div>
+        </div>
+        <button id="new-chat-btn" class="btn btn-primary btn-full" type="button">
+          + New Session
+        </button>
+      </div>
+
+      <section class="sidebar-section">
+        <h2 class="section-label">Sessions</h2>
+        <ul id="session-list" class="session-list" aria-label="Chat sessions"></ul>
+      </section>
+
+      <section class="sidebar-section knowledge-panel">
+        <h2 class="section-label">Knowledge Base</h2>
+        <label class="file-drop" for="file-upload-input">
+          <input id="file-upload-input" type="file" accept=".txt,.md" hidden />
+          <span id="file-upload-label">Upload .txt / .md document</span>
+        </label>
+        <button id="index-folder-btn" class="btn btn-secondary btn-full" type="button">
+          Re-index data/ Folder
+        </button>
+      </section>
+
+      <div class="sidebar-footer">
+        <button id="clear-chat-btn" class="btn btn-ghost btn-full" type="button">
+          Clear Current Session
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button
+            id="menu-toggle-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle sidebar"
+          >
+            ☰
+          </button>
+          <div>
+            <span class="header-title">Conversation</span>
+            <span id="active-session-badge" class="session-badge"></span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <span id="health-pill" class="health-pill health-checking">
+            <span class="health-dot"></span>
+            <span id="health-text">Checking API...</span>
+          </span>
+        </div>
+      </header>
+
+      <section id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <h2>Ask across documents, SQL data, or general chat</h2>
+          <p>
+            Your query is automatically dispatched to the right backend pipeline
+            with stateful conversation memory.
+          </p>
+          <div class="prompt-chips">
+            <button
+              class="chip"
+              type="button"
+              data-prompt="Write a SQL query for the users database to list Engineering employees."
+            >
+              SQL Route: Query users database
+            </button>
+            <button
+              class="chip"
+              type="button"
+              data-prompt="What key details are inside the uploaded document?"
+            >
+              Vector RAG: Search uploaded document
+            </button>
+            <button
+              class="chip"
+              type="button"
+              data-prompt="Explain how query refinement improves multi-turn chat."
+            >
+              General Chat: Ask a follow-up question
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form id="chat-form" class="composer" novalidate>
+          <textarea
+            id="question-input"
+            rows="1"
+            placeholder="Ask a question... (Enter to send, Shift+Enter for new line)"
+            aria-label="Message input"
+            required
+          ></textarea>
+          <button id="send-btn" class="btn btn-primary send-btn" type="submit">
+            Send
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

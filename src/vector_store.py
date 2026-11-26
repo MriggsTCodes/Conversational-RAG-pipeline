@@ -1,32 +1,44 @@
-from langchain_chroma import Chroma
+import os
+from functools import lru_cache
+
 import chromadb
+from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
-# Initialize these ONCE at the module level (shared by both functions)
-embedder = OllamaEmbeddings(model="nomic-embed-text")
-http_client = chromadb.HttpClient(host="localhost", port=8000)
+
+
+@lru_cache(maxsize=1)
+def get_embedder():
+    """Lazily initialize the Ollama embedding model."""
+    model = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+    return OllamaEmbeddings(model=model)
+
+
+@lru_cache(maxsize=1)
+def get_http_client():
+    """Lazily initialize the Chroma HTTP client so imports work offline/in tests."""
+    host = os.getenv("CHROMA_HOST", "localhost")
+    port = int(os.getenv("CHROMA_PORT", "8000"))
+    return chromadb.HttpClient(host=host, port=port)
+
 
 def get_vector_store():
     """Returns the Chroma vector store instance (reusable)."""
-    vector_store = Chroma(
-        client=http_client,
-        embedding_function=embedder,
-        collection_name="my_knowledge_base",
+    return Chroma(
+        client=get_http_client(),
+        embedding_function=get_embedder(),
+        collection_name=os.getenv("CHROMA_COLLECTION", "my_knowledge_base"),
     )
-    return vector_store
+
 
 def store_documents(chunked_documents):
     """Stores chunked documents into the vector database."""
+    if not chunked_documents:
+        return
     vector_store = get_vector_store()
-
     vector_store.add_documents(chunked_documents)
-    # YOUR CODE HERE: Use the vector_store to add the chunked_documents
-    # (Hint: You already wrote this method in Module 2!)
+
 
 def get_retriever():
-    
     """Returns a retriever that the LCEL chain can use to search."""
     vector_store = get_vector_store()
-
     return vector_store.as_retriever()
-    # YOUR CODE HERE: Call .as_retriever() on the vector_store and return it
-    # (Hint: .as_retriever() converts a vector store into a LangChain-compatible search tool)

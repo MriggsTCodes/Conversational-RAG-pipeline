@@ -1,0 +1,23 @@
+# Backend API
+fastapi
+uvicorn
+pydantic
+
+# Database & ORM
+sqlalchemy
+
+# LangChain & Local LLM Orchestration
+langchain
+langchain-core
+langchain-community
+langchain-classic
+langchain-ollama
+langchain-chroma
+langchain-text-splitters
+
+# Vector Database
+chromadb
+
+# Testing
+pytest
+httpx
